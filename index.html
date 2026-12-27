@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>我有话想对你说</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff3f4;color:#412824;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.step{position:absolute;width:1px;height:1px;top:0;left:0;opacity:0;pointer-events:none}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:14px 12px;text-align:center;--step:0;--phone:88px}
+.ask,.final{display:flex;flex-direction:column;align-items:center;width:100%}
+.stage{width:196px;width:min(28vh,225px);flex:none}
+.art,.ending{display:block;width:100%;overflow:visible}
+.art{display:none;animation:pop .43s ease-out}
+h1,h2{margin:0;font-size:24px;line-height:1.4;font-weight:700;letter-spacing:.02em}
+h1{margin:18px 0 26px}
+label{display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.choices{display:flex;width:100%;align-items:center;justify-content:center;gap:18px;--w:min(calc(88px + var(--step)*93px),calc(100vw - 212px),calc(110vh - 200px))}
+.no,.accept{padding:0 14px;white-space:nowrap;line-height:1.1;font-size:18px;min-height:48px;border-radius:8px;color:white;flex:none}
+.no{display:none;min-width:88px;background:#2686dc}
+.accept{background:#eb667b;font-weight:600;width:88px;height:48px;width:var(--w);height:calc(var(--w)*.56);font-size:calc(var(--w)*.225);border-radius:calc(var(--w)*.08);transition:width .26s ease-out,height .26s ease-out,font-size .26s ease-out,border-radius .26s ease-out}
+.choices label:active{filter:brightness(.92)}
+@media (hover:hover){.no:hover{background:#1675ca}.accept:hover{background:#df546e}}
+.final{display:none;flex-direction:column;min-height:72vh;animation:reveal .55s ease-out}
+.final h2{font-size:30px;margin-bottom:40px}
+.ending{max-width:390px;width:min(82vw,54vh,390px)}
+.love{display:inline-block;font-size:1.12em;color:#f4627c;transform:rotate(12deg)}
+#happy:checked~main .ask{display:none}
+#happy:checked~main .final{display:flex}
+@media(max-width:550px){
+  .stage{width:178px;width:min(52vw,26vh,225px)}
+  h1{font-size:22px;font-size:clamp(20px,5.7vw,25px);margin:18px 0 26px}
+  .choices{gap:14px;--w:min(var(--phone),calc(100vw - 32px),56vh)}
+  .no{min-height:48px;font-size:16px;padding:0 12px}
+  .accept{font-size:calc(var(--w)*.22)}
+  .final h2{font-size:clamp(23px,6.6vw,30px)}
+  .ending{width:min(84vw,62vh,375px)}
+}
+@media(max-width:370px){
+  .choices{gap:10px}
+  .no{font-size:15px;padding:0 9px}
+  #s3:checked~main .choices{--w:min(182px,calc(100vw - 146px))}
+}
+@media(max-height:500px){
+  .stage{width:min(32vh,140px)}
+  h1{margin:6px 0 12px;font-size:19px}
+  .final h2{font-size:22px;margin-bottom:12px}
+  .choices{--w:min(calc(88px + var(--step)*29px),calc(100vw - 175px),70vh)}
+  .accept{min-width:88px;font-size:max(18px,calc(var(--w)*.22))}
+  .no{font-size:15px;min-height:44px}
+}
+@media(max-width:550px) and (max-height:500px){
+  .stage{width:min(27vh,125px)}
+  .choices{gap:8px;--w:min(var(--phone),calc(100vw - 38px),45vh)}
+}
+#s0:checked~main .a0{display:block}#s0:checked~main .n0{display:flex}
+#s0:checked~main{--step:0;--phone:88px}
+#s1:checked~main .a1{display:block}#s1:checked~main .n1{display:flex}
+#s1:checked~main{--step:1;--phone:126px}
+#s2:checked~main .a2{display:block}#s2:checked~main .n2{display:flex}
+#s2:checked~main{--step:2;--phone:155px}
+#s3:checked~main .a3{display:block}#s3:checked~main .n3{display:flex}
+#s3:checked~main{--step:3;--phone:186px}
+#s4:checked~main .a4{display:block}#s4:checked~main .n4{display:flex}
+#s4:checked~main{--step:4;--phone:218px}
+@media(max-width:550px) and (min-height:481px){#s4:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s4:checked~main .choices{flex-direction:column}}
+#s5:checked~main .a4{display:block}#s5:checked~main .n5{display:flex}
+#s5:checked~main{--step:5;--phone:254px}
+@media(max-width:550px) and (min-height:481px){#s5:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s5:checked~main .choices{flex-direction:column}}
+#s6:checked~main .a4{display:block}#s6:checked~main .n6{display:flex}
+#s6:checked~main{--step:6;--phone:288px}
+@media(max-width:550px) and (min-height:481px){#s6:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s6:checked~main .choices{flex-direction:column}}
+#s7:checked~main .a4{display:block}#s7:checked~main .n7{display:flex}
+#s7:checked~main{--step:7;--phone:324px}
+@media(max-width:550px) and (min-height:481px){#s7:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s7:checked~main .choices{flex-direction:column}}
+#s8:checked~main .a4{display:block}#s8:checked~main .n8{display:flex}
+#s8:checked~main{--step:8;--phone:370px}
+@media(max-width:550px) and (min-height:481px){#s8:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s8:checked~main .choices{flex-direction:column}}
+#s9:checked~main .a4{display:block}#s9:checked~main .n9{display:flex}
+#s9:checked~main{--step:8;--phone:370px}
+@media(max-width:550px) and (min-height:481px){#s9:checked~main .choices{flex-direction:column}}
+@media(max-width:550px) and (max-height:480px){#s9:checked~main .choices{flex-direction:column}}
+#s9:checked~main .a4{animation-name:upset}
+/* 行为由单选框和标签控制，无需 JavaScript。所有图形均内嵌在文件中。 */
+@keyframes pop{0%{transform:scale(.92)}48%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes upset{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
+@keyframes reveal{0%{opacity:.4;transform:scale(.84)}60%{opacity:1;transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes blink{0%,86%,92%,100%{transform:scaleY(1)}89%{transform:scaleY(.15)}}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes offer{from{transform:translateY(1px) rotate(-1deg)}to{transform:translateY(-4px) rotate(1deg)}}
+@keyframes wonder{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes puzzled{0%,100%{transform:rotate(-2deg)}55%{transform:rotate(6deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}60%{transform:rotate(5deg)}}
+@keyframes grr{0%,18%,100%{transform:rotate(0)}5%,15%{transform:rotate(-3deg)}10%{transform:rotate(3deg)}}
+@keyframes weep{from{transform:translateY(0)}to{transform:translateY(3px)}}
+@keyframes drop{0%{opacity:0;transform:translateY(0)}14%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(68px)}}
+@keyframes kiss{0%,100%{transform:translate(-12px,6px) rotate(-3deg)}48%,68%{transform:translate(3px,0) rotate(0deg)}}
+@keyframes nuzzle{0%,100%{transform:translate(2px,1px)}48%,68%{transform:translate(0,-2px)}}
+@keyframes float{0%{opacity:0;transform:translateY(7px)}20%,69%{opacity:1}100%{opacity:0;transform:translateY(-27px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 3.3s linear infinite}
+.sway,.flowers,.puzzled,.tilt,.grr,.kiss{transform-box:fill-box;transform-origin:50% 82%}
+.sway{animation:sway 1.18s ease-in-out infinite alternate}
+.flowers{animation:offer 1.18s ease-in-out infinite alternate}
+.puzzled{animation:puzzled 2s ease-in-out infinite}
+.wonder{animation:wonder .57s ease-in-out infinite alternate}
+.tilt{animation:tilt 2.1s ease-in-out infinite}
+.grr{animation:grr 1.9s linear infinite}
+.weep{animation:weep .22s ease-in-out infinite alternate}
+.drop{animation:drop .96s ease-in infinite}
+.kiss{animation:kiss 1.65s ease-in-out infinite}
+.nuzzle{animation:nuzzle 1.65s ease-in-out infinite}
+.float{animation:float 1.55s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<input type="radio" class="step" name="story" id="s0" checked>
+<input type="radio" class="step" name="story" id="s1">
+<input type="radio" class="step" name="story" id="s2">
+<input type="radio" class="step" name="story" id="s3">
+<input type="radio" class="step" name="story" id="s4">
+<input type="radio" class="step" name="story" id="s5">
+<input type="radio" class="step" name="story" id="s6">
+<input type="radio" class="step" name="story" id="s7">
+<input type="radio" class="step" name="story" id="s8">
+<input type="radio" class="step" name="story" id="s9">
+<input type="radio" class="step" name="story" id="happy">
+<main>
+  <section class="ask">
+    <div class="stage"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="捧着玫瑰的一二" class="art a0" viewBox="-116 -118 232 230" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="48" rx="49" ry="53" fill="#fffefd" stroke="#412824" stroke-width="3.3" /><g class="sway"><g transform="translate(0 -33) rotate(5)"><ellipse cx="-57" cy="-46" rx="16" ry="15.6" fill="#412824" /><ellipse cx="57" cy="-46" rx="16" ry="15.6" fill="#412824" /><path d="M0 -60C-54 -60 -80 -21 -77 21 -84 62 -55 70 0 70 55 70 84 62 77 21 80 -21 54 -60 0 -60Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="-31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><ellipse cx="54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><path d="M-9 24C-10 30 -4 30 0 25 4 30 10 30 9 24" fill="none" stroke="#412824" stroke-width="3.2" /></g></g><g class="flowers"><g transform="translate(0 49) scale(1.01)"><path d="M-48 -3C-42 23 -19 38 -13 53 -6 56 6 56 13 53 18 38 44 19 48 -3 21 -6 -21 -6 -48 -3Z" fill="#fff5d7" stroke="#b58754" stroke-width="2.2" /><path d="M40 1C36 19 14 39 10 51 3 52 -3 52 -10 51 -6 35 26 17 40 1Z" fill="#ffdfac" /><g transform="translate(-23 -14) rotate(-52)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><g transform="translate(23 -16) rotate(44)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><g transform="translate(-27 1) rotate(-87)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><g transform="translate(24 1) rotate(87)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><g transform="translate(-8 9) rotate(-149)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><g transform="translate(11 9) rotate(155)"><path d="M0 0C-15 -9 -10 -23 0 -32 11 -24 14 -10 0 0Z" fill="#92c96b" stroke="#497d38" stroke-width="1.6" /><path d="M0 -1C-1 -7 1 -16 0 -24" fill="none" stroke="#508939" stroke-width="1.3" /></g><ellipse cx="-45" cy="-19" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><ellipse cx="36" cy="-28" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><ellipse cx="46" cy="-10" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><ellipse cx="-17" cy="-35" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><ellipse cx="29" cy="18" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><ellipse cx="-31" cy="18" rx="4" ry="4" fill="#fff8de" stroke="#d8ab51" stroke-width="1.2" /><g transform="translate(0 -22) rotate(12) scale(1.04)"><path d="M0 -19C13 -24 22 -11 19 -2 25 9 12 21 3 19 -8 24 -22 15 -20 4 -26 -9 -11 -24 0 -19Z" fill="#f8444a" stroke="#ae2935" stroke-width="1.9" /><path d="M-15 10C-11 -6 11 -14 16 -6 21 8 4 24 -15 10Z" fill="#ff7371" stroke="#bd263a" stroke-width="1.6" /><path d="M-16 3C-18 -17 7 -22 12 -9 15 1 2 7 -5 5 -10 5 -12 5 -16 3Z" fill="#ff565d" stroke="#bd263a" stroke-width="1.6" /><path d="M10 -9C-2 -16 -14 -6 -7 -1 1 4 9 -7 1 -7 -1 -7 -3 -6 -3 -5" fill="none" stroke="#b52738" stroke-width="1.8" /><path d="M-16 -7C-15 -11 -12 -14 -9 -14" fill="none" stroke="#ffbd9e" stroke-width="1.7" /><path d="M5 11C10 10 13 6 14 2" fill="none" stroke="#ffc49c" stroke-width="1.6" /></g><g transform="translate(-22 2) rotate(-18)"><path d="M0 -19C13 -24 22 -11 19 -2 25 9 12 21 3 19 -8 24 -22 15 -20 4 -26 -9 -11 -24 0 -19Z" fill="#f8444a" stroke="#ae2935" stroke-width="1.9" /><path d="M-15 10C-11 -6 11 -14 16 -6 21 8 4 24 -15 10Z" fill="#ff7371" stroke="#bd263a" stroke-width="1.6" /><path d="M-16 3C-18 -17 7 -22 12 -9 15 1 2 7 -5 5 -10 5 -12 5 -16 3Z" fill="#ff565d" stroke="#bd263a" stroke-width="1.6" /><path d="M10 -9C-2 -16 -14 -6 -7 -1 1 4 9 -7 1 -7 -1 -7 -3 -6 -3 -5" fill="none" stroke="#b52738" stroke-width="1.8" /><path d="M-16 -7C-15 -11 -12 -14 -9 -14" fill="none" stroke="#ffbd9e" stroke-width="1.7" /><path d="M5 11C10 10 13 6 14 2" fill="none" stroke="#ffc49c" stroke-width="1.6" /></g><g transform="translate(21 3) rotate(24) scale(1.03)"><path d="M0 -19C13 -24 22 -11 19 -2 25 9 12 21 3 19 -8 24 -22 15 -20 4 -26 -9 -11 -24 0 -19Z" fill="#f8444a" stroke="#ae2935" stroke-width="1.9" /><path d="M-15 10C-11 -6 11 -14 16 -6 21 8 4 24 -15 10Z" fill="#ff7371" stroke="#bd263a" stroke-width="1.6" /><path d="M-16 3C-18 -17 7 -22 12 -9 15 1 2 7 -5 5 -10 5 -12 5 -16 3Z" fill="#ff565d" stroke="#bd263a" stroke-width="1.6" /><path d="M10 -9C-2 -16 -14 -6 -7 -1 1 4 9 -7 1 -7 -1 -7 -3 -6 -3 -5" fill="none" stroke="#b52738" stroke-width="1.8" /><path d="M-16 -7C-15 -11 -12 -14 -9 -14" fill="none" stroke="#ffbd9e" stroke-width="1.7" /><path d="M5 11C10 10 13 6 14 2" fill="none" stroke="#ffc49c" stroke-width="1.6" /></g><path d="M0 40C-25 19 -24 58 0 43 23 58 26 20 0 40Z" fill="#ff8290" stroke="#b74359" stroke-width="1.8" /><ellipse cx="0" cy="41" rx="5" ry="5" fill="#ff5668" stroke="#b74359" stroke-width="1.5" /></g><g transform="translate(-44 66) rotate(-29)"><ellipse cx="0" cy="0" rx="14" ry="18" fill="#fffefd" stroke="#412824" stroke-width="3.2" /></g><g transform="translate(44 66) rotate(29)"><ellipse cx="0" cy="0" rx="14" ry="18" fill="#fffefd" stroke="#412824" stroke-width="3.2" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一二抱着小熊，满头问号" class="art a1" viewBox="-116 -118 232 230" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="7" cy="52" rx="54" ry="49" fill="#fffefd" stroke="#412824" stroke-width="3.2" /><g transform="translate(4 43)"><ellipse cx="0" cy="0" rx="46" ry="9" fill="#412824" /><g transform="translate(-5 12) rotate(28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g><g transform="translate(5 12) rotate(-28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g></g><g transform="translate(-4 -17) rotate(-7) scale(0.95)"><ellipse cx="-57" cy="-46" rx="16" ry="15.6" fill="#412824" /><ellipse cx="57" cy="-46" rx="16" ry="15.6" fill="#412824" /><path d="M0 -60C-54 -60 -80 -21 -77 21 -84 62 -55 70 0 70 55 70 84 62 77 21 80 -21 54 -60 0 -60Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="-31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><ellipse cx="54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><path d="M-9 24C-10 30 -4 30 0 25 4 30 10 30 9 24" fill="none" stroke="#412824" stroke-width="3.2" /></g><g transform="translate(-8 54) rotate(-5) scale(1.11)"><ellipse cx="0" cy="18" rx="13" ry="17" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="-9" cy="31" rx="5" ry="6" fill="#c58966" stroke="#412824" stroke-width="2.5" /><ellipse cx="-12" cy="-12" rx="5" ry="6" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="9" cy="31" rx="5" ry="6" fill="#c58966" stroke="#412824" stroke-width="2.5" /><ellipse cx="12" cy="-12" rx="5" ry="6" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="0" cy="0" rx="18" ry="15" fill="#dfa382" stroke="#412824" stroke-width="2.5" /><ellipse cx="-8" cy="-1" rx="1.7" ry="2.5" fill="#412824" /><ellipse cx="8" cy="-1" rx="1.7" ry="2.5" fill="#412824" /><ellipse cx="0" cy="2" rx="2.4" ry="2" fill="#412824" /></g><g class="puzzled"><ellipse cx="-29" cy="74" rx="16" ry="10" fill="#fffefd" stroke="#412824" stroke-width="3.2" /></g><ellipse cx="14" cy="74" rx="16" ry="10" fill="#fffefd" stroke="#412824" stroke-width="3.2" /><g class="wonder" style="animation-delay:-0.0s"><g transform="translate(-86 -16) rotate(-21) scale(0.96)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g><g class="wonder" style="animation-delay:-0.17s"><g transform="translate(-69 -66.476) rotate(-18) scale(0.914)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g><g class="wonder" style="animation-delay:-0.34s"><g transform="translate(-32 -95.272) rotate(-10) scale(0.818)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g><g class="wonder" style="animation-delay:-0.51s"><g transform="translate(26 -98.577) rotate(9) scale(0.761)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g><g class="wonder" style="animation-delay:-0.68s"><g transform="translate(72 -74.27) rotate(23) scale(0.795)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g><g class="wonder" style="animation-delay:-0.85s"><g transform="translate(88 -18.877) rotate(17) scale(0.888)"><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#fffefd" stroke-width="8" /><ellipse cx="0" cy="10" rx="4.48" ry="4.48" fill="#fffefd" /><path d="M-6 -4C-7 -15 8 -15 6 -6 5 -2 0 -3 0 3" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="0" cy="10" rx="2.24" ry="2.24" fill="#412824" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一二歪着头看你" class="art a2" viewBox="-116 -118 232 230" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-48 42) rotate(18)"><ellipse cx="0" cy="0" rx="12" ry="22" fill="#fffefd" stroke="#412824" stroke-width="3.3" /></g><ellipse cx="-29" cy="94" rx="11" ry="6" fill="#412824" /><g transform="translate(48 42) rotate(-18)"><ellipse cx="0" cy="0" rx="12" ry="22" fill="#fffefd" stroke="#412824" stroke-width="3.3" /></g><ellipse cx="29" cy="94" rx="11" ry="6" fill="#412824" /><path d="M-33 14C-57 42 -52 74 -42 82 -41 102 -15 102 -15 87 -8 88 8 88 15 87 15 102 41 102 42 82 52 74 57 42 33 14 10 14 -10 14 -33 14Z" fill="#fffefd" stroke="#412824" stroke-width="3.4" /><g transform="translate(0 31)"><ellipse cx="0" cy="0" rx="46" ry="9" fill="#412824" /><g transform="translate(-5 12) rotate(28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g><g transform="translate(5 12) rotate(-28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g></g><g class="tilt"><g transform="translate(-4 -39) rotate(-13)"><ellipse cx="-57" cy="-46" rx="16" ry="15.6" fill="#412824" /><ellipse cx="57" cy="-46" rx="16" ry="15.6" fill="#412824" /><path d="M0 -60C-54 -60 -80 -21 -77 21 -84 62 -55 70 0 70 55 70 84 62 77 21 80 -21 54 -60 0 -60Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><g transform="translate(-31 24) rotate(-8)"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#412824" /><ellipse cx="-3" cy="-4" rx="3.7" ry="4.3" fill="#fffefd" /><ellipse cx="3" cy="5" rx="2.2" ry="2.2" fill="#fffefd" /></g><ellipse cx="54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><g transform="translate(31 24) rotate(-8)"><ellipse cx="0" cy="0" rx="9" ry="12" fill="#412824" /><ellipse cx="-3" cy="-4" rx="3.7" ry="4.3" fill="#fffefd" /><ellipse cx="3" cy="5" rx="2.2" ry="2.2" fill="#fffefd" /></g><path d="M-4 30C-3 25 2 25 4 30" fill="none" stroke="#412824" stroke-width="3.3" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一二叉着腰" class="art a3" viewBox="-116 -118 232 230" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-53 42) rotate(-50)"><ellipse cx="0" cy="0" rx="12" ry="22" fill="#fffefd" stroke="#412824" stroke-width="3.3" /></g><ellipse cx="-29" cy="94" rx="11" ry="6" fill="#412824" /><g transform="translate(53 42) rotate(50)"><ellipse cx="0" cy="0" rx="12" ry="22" fill="#fffefd" stroke="#412824" stroke-width="3.3" /></g><ellipse cx="29" cy="94" rx="11" ry="6" fill="#412824" /><path d="M-33 14C-57 42 -52 74 -42 82 -41 102 -15 102 -15 87 -8 88 8 88 15 87 15 102 41 102 42 82 52 74 57 42 33 14 10 14 -10 14 -33 14Z" fill="#fffefd" stroke="#412824" stroke-width="3.4" /><g transform="translate(0 31)"><ellipse cx="0" cy="0" rx="46" ry="9" fill="#412824" /><g transform="translate(-5 12) rotate(28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g><g transform="translate(5 12) rotate(-28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g></g><ellipse cx="-47" cy="54" rx="11" ry="10" fill="#fffefd" stroke="#412824" stroke-width="3" /><ellipse cx="47" cy="54" rx="11" ry="10" fill="#fffefd" stroke="#412824" stroke-width="3" /><g class="grr"><g transform="translate(0 -39)"><ellipse cx="-57" cy="-46" rx="16" ry="15.6" fill="#412824" /><ellipse cx="57" cy="-46" rx="16" ry="15.6" fill="#412824" /><path d="M0 -60C-54 -60 -80 -21 -77 21 -84 62 -55 70 0 70 55 70 84 62 77 21 80 -21 54 -60 0 -60Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="-31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><path d="M-19 10C-22 9 -25 7 -28 6" fill="none" stroke="#412824" stroke-width="4" /><ellipse cx="54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><ellipse cx="31" cy="23" rx="7.1" ry="7.4" fill="#412824" class="blink" /><path d="M19 10C22 9 25 7 28 6" fill="none" stroke="#412824" stroke-width="4" /><path d="M-4 30C-3 25 2 25 4 30" fill="none" stroke="#412824" stroke-width="3.3" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一二坐着掉眼泪" class="art a4" viewBox="-116 -118 232 230" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="50" rx="59" ry="45" fill="#fffefd" stroke="#412824" stroke-width="3.3" /><g transform="translate(-43 85) rotate(-12)"><ellipse cx="0" cy="0" rx="9" ry="14" fill="#412824" /></g><g transform="translate(-32 56) rotate(-18)"><ellipse cx="0" cy="0" rx="12" ry="17" fill="#fffefd" stroke="#412824" stroke-width="3.2" /></g><g transform="translate(43 85) rotate(12)"><ellipse cx="0" cy="0" rx="9" ry="14" fill="#412824" /></g><g transform="translate(32 56) rotate(18)"><ellipse cx="0" cy="0" rx="12" ry="17" fill="#fffefd" stroke="#412824" stroke-width="3.2" /></g><g transform="translate(0 33)"><ellipse cx="0" cy="0" rx="46" ry="9" fill="#412824" /><g transform="translate(-5 12) rotate(28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g><g transform="translate(5 12) rotate(-28)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#412824" /></g></g><g class="weep"><g transform="translate(0 -40) rotate(5) scale(1.06)"><ellipse cx="-57" cy="-46" rx="16" ry="15.6" fill="#412824" /><ellipse cx="57" cy="-46" rx="16" ry="15.6" fill="#412824" /><path d="M0 -60C-54 -60 -80 -21 -77 21 -84 62 -55 70 0 70 55 70 84 62 77 21 80 -21 54 -60 0 -60Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><path d="M-23 22C-27 21 -32 21 -36 23" fill="none" stroke="#412824" stroke-width="4" /><path d="M-28 -4C-30 -3 -34 0 -37 1" fill="none" stroke="#412824" stroke-width="3.4" /><ellipse cx="54" cy="40" rx="15" ry="14.6" fill="#ffb9af" /><path d="M23 22C27 21 32 21 36 23" fill="none" stroke="#412824" stroke-width="4" /><path d="M28 -4C30 -3 34 0 37 1" fill="none" stroke="#412824" stroke-width="3.4" /><ellipse cx="0" cy="30" rx="8" ry="4.5" fill="#ff9998" stroke="#412824" stroke-width="2.7" /><g class="drop" style="animation-delay:-0.0s"><g transform="translate(36 26)"><path d="M0 -8C-2 -4 -6 0 -6 3 -6 10 6 10 6 3 6 0 2 -4 0 -8Z" fill="#83dafa" stroke="#5bc3e9" stroke-width="1" /><ellipse cx="-2" cy="2" rx="1.5" ry="2.4" fill="#fffefd" /></g></g><g class="drop" style="animation-delay:-0.51s"><g transform="translate(-36 26)"><path d="M0 -8C-2 -4 -6 0 -6 3 -6 10 6 10 6 3 6 0 2 -4 0 -8Z" fill="#83dafa" stroke="#5bc3e9" stroke-width="1" /><ellipse cx="-2" cy="2" rx="1.5" ry="2.4" fill="#fffefd" /></g></g></g></g></svg></div>
+    <h1>可以成为我的恋人吗？</h1>
+    <div class="choices">
+      <label class="accept" for="happy">可以</label>
+      <label class="no n0" for="s1">不要</label>
+<label class="no n1" for="s2">？你认真的吗...</label>
+<label class="no n2" for="s3">要不再想想？</label>
+<label class="no n3" for="s4">不许选这个！</label>
+<label class="no n4" for="s5">我会很伤心...</label>
+<label class="no n5" for="s6">不行 :(</label>
+<label class="no n6" for="s7">不行 :(</label>
+<label class="no n7" for="s8">不行 :(</label>
+<label class="no n8" for="s9">不行 :(</label>
+<label class="no n9" for="s8">不行 :(</label>
+    </div>
+  </section>
+  <label class="final" for="s0" aria-label="喜欢你！轻点重新开始">
+    <h2>!!!喜欢你!! ( &gt;ω&lt; ) <span class="love">♥</span></h2>
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="布布和一二贴贴" class="ending" viewBox="-165 -121 330 222" stroke-linecap="round" stroke-linejoin="round"><g class="kiss"><g transform="translate(-70 -12) rotate(7)"><ellipse cx="-45" cy="49" rx="13" ry="12" fill="#e4ae7f" stroke="#412824" stroke-width="3.2" /><ellipse cx="7" cy="72" rx="11" ry="13" fill="#e4ae7f" stroke="#412824" stroke-width="3.2" /><path d="M-22 7C-42 16 -48 35 -39 55 -39 64 -26 71 -19 72 -20 92 6 92 6 75 43 72 40 34 28 9 10 5 -8 5 -22 7Z" fill="#e4ae7f" stroke="#412824" stroke-width="3.4" /><path d="M0 -81C-46 -81 -70 -50 -66 -8 -64 26 -32 32 10 32 57 32 72 23 68 -8 68 -53 43 -81 0 -81Z" fill="#e4ae7f" stroke="#412824" stroke-width="3.5" /><ellipse cx="-9" cy="-78" rx="15" ry="14" fill="#e4ae7f" stroke="#412824" stroke-width="3.2" /><ellipse cx="-9" cy="-78" rx="9" ry="9" fill="#6b4030" /><ellipse cx="46" cy="5" rx="12" ry="12" fill="#ffda9d" /><path d="M53 -6C56 -11 61 -11 63 -6" fill="none" stroke="#412824" stroke-width="3.8" /><path d="M-29 30C-64 34 -56 70 -22 48Z" fill="#e4ae7f" /><path d="M-25 29C-63 33 -58 67 -27 50" fill="none" stroke="#412824" stroke-width="3.5" /><path d="M-29 28C-25 28 -22 29 -18 29" fill="none" stroke="#e4ae7f" stroke-width="5" /></g></g><g class="nuzzle"><g transform="translate(64 6)"><ellipse cx="46" cy="60" rx="12" ry="12" fill="#fffefd" stroke="#412824" stroke-width="3" /><path d="M-22 0C-40 16 -40 42 -40 51 -61 52 -58 74 -40 76 -15 78 35 82 46 70 55 56 41 28 28 9 11 4 -10 1 -22 0Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="-3" cy="26" rx="36" ry="7" fill="#412824" /><path d="M0 -68C-44 -68 -66 -41 -65 -5 -70 28 -43 30 0 30 49 30 67 22 67 -11 67 -49 38 -68 0 -68Z" fill="#fffefd" stroke="#412824" stroke-width="3.5" /><ellipse cx="11" cy="-65" rx="14" ry="14" fill="#412824" /><ellipse cx="-46" cy="7" rx="11" ry="11" fill="#ffb9af" /><path d="M-61 -7C-58 -12 -54 -12 -51 -7" fill="none" stroke="#412824" stroke-width="3.7" /><g transform="translate(-30 20) rotate(-8) scale(0.86)"><ellipse cx="0" cy="18" rx="13" ry="17" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="-9" cy="31" rx="5" ry="6" fill="#c58966" stroke="#412824" stroke-width="2.5" /><ellipse cx="-12" cy="-12" rx="5" ry="6" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="9" cy="31" rx="5" ry="6" fill="#c58966" stroke="#412824" stroke-width="2.5" /><ellipse cx="12" cy="-12" rx="5" ry="6" fill="#cf916c" stroke="#412824" stroke-width="2.5" /><ellipse cx="0" cy="0" rx="18" ry="15" fill="#dfa382" stroke="#412824" stroke-width="2.5" /><ellipse cx="-8" cy="-1" rx="1.7" ry="2.5" fill="#412824" /><ellipse cx="8" cy="-1" rx="1.7" ry="2.5" fill="#412824" /><ellipse cx="0" cy="2" rx="2.4" ry="2" fill="#412824" /></g><path d="M-4 32C-40 28 -40 56 -3 48Z" fill="#fffefd" /><path d="M-5 32C-42 27 -40 55 -5 48" fill="none" stroke="#412824" stroke-width="3.2" /></g></g><g transform="translate(0 3)"><g class="float" style="animation-delay:-0.0s"><g transform="translate(-15 -73) rotate(-13) scale(10)"><path d="M0 0.88C-0.17 0.76 -1 0.18 -1 -0.36 -1 -0.97 -0.31 -1.09 0 -0.58 0.31 -1.09 1 -0.97 1 -0.36 1 0.18 0.17 0.76 0 0.88Z" fill="#ff7687" /><path d="M-0.73 -0.37C-0.72 -0.53 -0.64 -0.6 -0.52 -0.62" fill="none" stroke="#ffced4" stroke-width="0.11" /></g></g><g class="float" style="animation-delay:-0.49s"><g transform="translate(6 -82) rotate(12) scale(8)"><path d="M0 0.88C-0.17 0.76 -1 0.18 -1 -0.36 -1 -0.97 -0.31 -1.09 0 -0.58 0.31 -1.09 1 -0.97 1 -0.36 1 0.18 0.17 0.76 0 0.88Z" fill="#ff536f" /><path d="M-0.73 -0.37C-0.72 -0.53 -0.64 -0.6 -0.52 -0.62" fill="none" stroke="#ffced4" stroke-width="0.11" /></g></g><g class="float" style="animation-delay:-0.98s"><g transform="translate(23 -71) rotate(18) scale(6)"><path d="M0 0.88C-0.17 0.76 -1 0.18 -1 -0.36 -1 -0.97 -0.31 -1.09 0 -0.58 0.31 -1.09 1 -0.97 1 -0.36 1 0.18 0.17 0.76 0 0.88Z" fill="#ff99a3" /><path d="M-0.73 -0.37C-0.72 -0.53 -0.64 -0.6 -0.52 -0.62" fill="none" stroke="#ffced4" stroke-width="0.11" /></g></g></g></svg>
+  </label>
+</main>
+</body>
+</html>
